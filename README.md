@@ -22,6 +22,8 @@ Garden BirdNET node. Raspberry Pi 5 with NVMe, same USB sound card (Clippy EM272
 
 Timeshift only — no bare-metal image. Daily (5), weekly (3), monthly (2) snapshots, mirrored to the Synology by `timeshift-to-nas` at 05:00. Clips go separately via `birdnet-clips-to-nas` (rsync, 03:30). Full restore procedure in [RESTORE.md](RESTORE.md).
 
+`timeshift-to-nas`, its units and `pi-notify` are the shared copies in [`PI-FLEET/backup/`](../PI-FLEET/backup/) (synced 29/11/2026). The unused `pi-image-to-nas` script and units left over from the Pi 4 build were moved to `/root/retired-20261129/` on 29/11/2026.
+
 ## What's in this repo
 
 | Path | What |
@@ -36,7 +38,7 @@ Timeshift only — no bare-metal image. Daily (5), weekly (3), monthly (2) snaps
 | `config/fugleramme/frame.env` | Fugleramme frame env (`DETECTOR_URL`, port 8081) |
 | `config/etc/modprobe.d/alsa-birdnet.conf` | Pin USB card to ALSA index 0 by vendor/product ID |
 | `config/etc/nut/{nut,upsmon}.conf` | NUT secondary of `pi-4-netutil.local` (Eaton 3S 550) |
-| `config/etc/pi-notify.conf` + `config/usr/local/sbin/pi-notify` | HA webhook used by the timers on failure |
+| `config/etc/pi-notify.conf` | HA webhook used by the timers on failure (URL redacted; the script is in `PI-FLEET/backup/`) |
 | `config/etc/sudoers.d/010_pi-nopasswd` | `pi` passwordless sudo, `verifypw = any` |
 | `diagrams/estate_*` | Estate diagram (BirdNET node, UPS shutdown, backups). Dates from the Pi 4 build; still largely accurate |
 | `reports/crosscheck-*` | Weekly cross-check reports |
