@@ -16,7 +16,7 @@ Garden BirdNET node. Raspberry Pi 5 with NVMe, same USB sound card (Clippy EM272
 ## Audio sources
 
 - **Sound Card 1:** garden mic on the local USB card.
-- **Workshop RTSP:** `rtsp://192.168.7.229:8554/birdmic` from [`pi-4-rtsp`](../PI-4-GENERAL/). Addressed by reserved IP, not `pi-4-rtsp.local`, since 30/11/2026 (see [CHANGELOG-2026-11-30-workshop-rtsp.md](CHANGELOG-2026-11-30-workshop-rtsp.md)).
+- **Workshop RTSP:** `rtsp://192.168.7.229:8554/birdmic` from [`pi-4-rtsp`](../PI-4-RTSP/). Addressed by reserved IP, not `pi-4-rtsp.local`, since 30/11/2026 (see [CHANGELOG-2026-11-30-workshop-rtsp.md](CHANGELOG-2026-11-30-workshop-rtsp.md)).
 
 ## Storage
 
