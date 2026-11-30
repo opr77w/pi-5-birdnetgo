@@ -13,6 +13,11 @@ Garden BirdNET node. Raspberry Pi 5 with NVMe, same USB sound card (Clippy EM272
 | Web UI | `http://pi-5-birdnetgo.local:8080` |
 | Frame kiosk | `http://pi-5-birdnetgo.local:8081` (Fugleramme) |
 
+## Audio sources
+
+- **Sound Card 1:** garden mic on the local USB card.
+- **Workshop RTSP:** `rtsp://192.168.7.229:8554/birdmic` from [`pi-4-rtsp`](../PI-4-GENERAL/). Addressed by reserved IP, not `pi-4-rtsp.local`, since 30/11/2026 (see [CHANGELOG-2026-11-30-workshop-rtsp.md](CHANGELOG-2026-11-30-workshop-rtsp.md)).
+
 ## Storage
 
 - NVMe via the Pi 5 M.2 HAT. BirdNET-Go config, DB, models and clips all at `/srv/birdnet-go-app` and `/mnt/birdnet-go/external` (same paths as the Pi 4's USB layout, so the units didn't change). Live DB, WAL and SHM are excluded from backups; `birdnet-db-snapshot` takes a consistent `sqlite3 .backup` at 11:45 for the 12:00 Timeshift run. See [CHANGELOG-2026-11-06-storage.md](CHANGELOG-2026-11-06-storage.md).
@@ -34,7 +39,7 @@ Timeshift only — no bare-metal image. Daily (5), weekly (3), monthly (2) snaps
 | `birdnet-db-snapshot{,.service,.timer}` | Daily consistent DB copy before Timeshift (11:45) |
 | `timeshift-exclude.json` | Timeshift exclusions (live DB/WAL/SHM, HLS tmpfs, caches) |
 | `zz-persistent.conf` | Persistent journald, size-capped for SSD wear |
-| `config/birdnet-go/config.yaml` | BirdNET-Go runtime config (locale, retention, thresholds) |
+| `config/birdnet-go/config.yaml` | BirdNET-Go runtime config (locale, retention, thresholds, Workshop RTSP source). Secrets redacted; other sections may lag the live file |
 | `config/fugleramme/frame.env` | Fugleramme frame env (`DETECTOR_URL`, port 8081) |
 | `config/etc/modprobe.d/alsa-birdnet.conf` | Pin USB card to ALSA index 0 by vendor/product ID |
 | `config/etc/nut/{nut,upsmon}.conf` | NUT secondary of `pi-4-netutil.local` (Eaton 3S 550) |
