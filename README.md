@@ -50,6 +50,10 @@ Timeshift only — no bare-metal image. Daily (5), weekly (3), monthly (2) snaps
 | `CUTOVER.md`, `RESTORE.md` | 09/11/2026 cutover log; Timeshift restore procedure |
 | `archive/pi-4/` | Pi 4-specific config and the original PI-4-BIRDNET README, kept for reference (pi-image-to-mac backups, USB-stick fstab, Pi 4 audio-off boot config, pre-06/11 service unit, Argon ONE case notes) |
 
+## Soundboard
+
+`birdnet-soundboard` (repo [opr77w/birdnet-soundboard](https://github.com/opr77w/birdnet-soundboard), checked out at `/home/pi/birdnet-soundboard`) runs on port 3000 with `--network host`. `birdnet-soundboard.service` pulls, rebuilds and restarts it via `deploy.sh`; secrets come from `/home/pi/.secrets/soundboard.env` (not in any repo). The container's DNS is pinned by `/etc/birdnet-soundboard/resolv.conf`, which must exist before deploying. See [CHANGELOG-2026-12-13-soundboard-dns.md](CHANGELOG-2026-12-13-soundboard-dns.md).
+
 ## Operations
 
 ```
