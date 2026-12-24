@@ -52,7 +52,7 @@ Timeshift only — no bare-metal image. Daily (5), weekly (3), monthly (2) snaps
 
 ## Soundboard
 
-`birdnet-soundboard` (repo [opr77w/birdnet-soundboard](https://github.com/opr77w/birdnet-soundboard), checked out at `/home/pi/birdnet-soundboard`) runs on port 3000 with `--network host`. `birdnet-soundboard.service` pulls, rebuilds and restarts it via `deploy.sh`; secrets come from `/home/pi/.secrets/soundboard.env` (not in any repo). The container's DNS is pinned by `/etc/birdnet-soundboard/resolv.conf`, which must exist before deploying. See [CHANGELOG-2026-12-13-soundboard-dns.md](CHANGELOG-2026-12-13-soundboard-dns.md).
+`birdnet-soundboard` (repo [opr77w/birdnet-soundboard](https://github.com/opr77w/birdnet-soundboard), checked out at `/home/pi/birdnet-soundboard`) runs on port 3000 with `--network host`. `birdnet-soundboard.service` pulls, rebuilds and restarts it via `deploy.sh`; secrets come from `/home/pi/.secrets/soundboard.env` (not in any repo). The container's DNS is pinned by `/etc/birdnet-soundboard/resolv.conf`, which must exist before deploying. See [CHANGELOG-2026-12-13-soundboard-dns.md](CHANGELOG-2026-12-13-soundboard-dns.md). The main page shows one card per species (latest detection, newest first, up to 10 species from the last 200 detections); see [CHANGELOG-2026-12-24-soundboard-dedupe.md](CHANGELOG-2026-12-24-soundboard-dedupe.md).
 
 ## Operations
 
