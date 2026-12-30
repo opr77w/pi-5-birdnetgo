@@ -1,0 +1,6 @@
+[Unit]
+Description=Wi-Fi watchdog (wlan0 gateway check)
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/wifi-watchdog.sh

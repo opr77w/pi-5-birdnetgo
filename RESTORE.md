@@ -12,7 +12,7 @@ Written 09/11/2026. Backup model: Timeshift only (no bare-metal image; decided 0
 
 Excluded from Timeshift by design: live `birdnet.db`/`-wal`/`-shm`, clips, caches, logs, the HLS tmpfs, `/mnt/netbackup`.
 
-Key facts: host `pi-5-birdnetgo`, user `pi`, 192.168.7.228 (eero reservation), DiskStation 192.168.7.231, NUT server `pi-4-netutil.local`, bootloader `BOOT_ORDER=0xf461` (SD first, then NVMe).
+Key facts: host `pi-5-birdnetgo`, user `pi`, wired 192.168.7.44 (preferred route since 30/12/2026) and Wi-Fi 192.168.7.228 (fixed on the UniFi UCG), DiskStation 192.168.7.231, NUT server `pi-4-netutil.local`, bootloader `BOOT_ORDER=0xf461` (SD first, then NVMe).
 
 ## 1. Fresh OS
 
@@ -31,7 +31,7 @@ sudo mount -t nfs -o vers=3,proto=tcp 192.168.7.231:/volume1/NetBackup/Pi-5-bird
 ls /mnt/netbackup/timeshift/snapshots/         # pick the newest, e.g. 2026-11-09_14-39-00
 ```
 
-If the mount is refused, check DSM: Shared Folder > NetBackup > NFS Permissions must include 192.168.7.228.
+If the mount is refused, check DSM: Shared Folder > NetBackup > NFS Permissions must include the address the Pi reaches the NAS from: 192.168.7.44 when wired, 192.168.7.228 on Wi-Fi only.
 
 ## 3. Restore the system from the snapshot
 
@@ -82,6 +82,8 @@ After reboot, all of these should pass:
 | UPS | `upsc eaton@pi-4-netutil.local ups.status` | `OL` |
 | Timers | `systemctl list-timers \| grep -E 'birdnet\|timeshift'` | clips, db-snapshot, crosscheck, timeshift-to-nas listed |
 | Timeshift | `sudo timeshift --list` | config present (UUID may need `sudo timeshift --snapshot-device /dev/nvme0n1p2`) |
+| Journal | `journalctl --list-boots` after a second reboot | more than one boot listed (`50-persistent.conf` came back with `/etc`) |
+| Wi-Fi watchdog | `systemctl is-active wifi-watchdog.timer` | active (if not: `sudo systemctl enable --now wifi-watchdog.timer`) |
 | Remote access | Raspberry Pi Connect, VNC | online (Connect may need `rpi-connect signin` again) |
 
 ## Test restore log

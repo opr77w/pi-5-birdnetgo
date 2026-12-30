@@ -7,7 +7,7 @@ Garden BirdNET node. Raspberry Pi 5 with NVMe, same USB sound card (Clippy EM272
 | | |
 |---|---|
 | Hostname | `pi-5-birdnetgo` (`pi-5-birdnetgo.local`) |
-| IP | `192.168.7.228`, eero reservation |
+| IP | Wired `192.168.7.44` (eth0, preferred route since 30/12/2026; no fixed IP on the UniFi UCG yet). Wi-Fi `192.168.7.228` (fallback; fixed on the UCG) |
 | User | `pi`, passwordless sudo, key auth from the MacBook |
 | Fleet | `PI-FLEET/hosts.json` |
 | Web UI | `http://pi-5-birdnetgo.local:8080` |
@@ -38,7 +38,9 @@ Timeshift only — no bare-metal image. Daily (5), weekly (3), monthly (2) snaps
 | `birdnet-clips-to-nas{,.service,.timer}` | Daily rsync of clips to the NAS (03:30) |
 | `birdnet-db-snapshot{,.service,.timer}` | Daily consistent DB copy before Timeshift (11:45) |
 | `timeshift-exclude.json` | Timeshift exclusions (live DB/WAL/SHM, HLS tmpfs, caches) |
-| `zz-persistent.conf` | Persistent journald, size-capped for SSD wear |
+| `zz-persistent.conf` | The Pi 4's persistent journald file. Never installed on the Pi 5; superseded by the `50-persistent.conf` below |
+| `config/etc/systemd/journald.conf.d/50-persistent.conf` | Persistent journald, capped at 300 MB (30/12/2026) |
+| `config/usr/local/sbin/wifi-watchdog.sh`, `config/etc/systemd/system/wifi-watchdog.{service,timer}` | Restarts Wi-Fi after 3 failed gateway checks on wlan0 (30/12/2026) |
 | `config/birdnet-go/config.yaml` | BirdNET-Go runtime config (locale, retention, thresholds, Workshop RTSP source). Secrets redacted; other sections may lag the live file |
 | `config/fugleramme/frame.env` | Fugleramme frame env (`DETECTOR_URL`, port 8081) |
 | `config/etc/modprobe.d/alsa-birdnet.conf` | Pin USB card to ALSA index 0 by vendor/product ID |
@@ -65,6 +67,9 @@ systemctl list-timers | grep -E 'birdnet|timeshift'
 
 ## Open items
 
+- **NAS backups:** add 192.168.7.44 to the DiskStation's NFS permissions for NetBackup. Mounts are refused from the wired address (see [CHANGELOG-2026-12-30-wifi-outage.md](CHANGELOG-2026-12-30-wifi-outage.md)).
+- Set a fixed IP for 192.168.7.44 on the UCG.
+- Fix the `birdnet-soundboard.service` pull at boot (GitHub HTTPS auth fails).
 - Test restore to an SD card (see [RESTORE.md](RESTORE.md)).
 - Decide whether the Argon ONE V2 case (installed on the Pi 4 on 06/11/2026) is moving to the Pi 5. If yes, promote `archive/pi-4/argononed.conf` and `archive/pi-4/CHANGELOG-2026-11-06-argon.md` back up and re-install the Argon daemon on the Pi 5.
 - Set a web UI password before any remote exposure.
