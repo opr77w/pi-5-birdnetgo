@@ -40,6 +40,7 @@ Timeshift only — no bare-metal image. Daily (5), weekly (3), monthly (2) snaps
 | `timeshift-exclude.json` | Timeshift exclusions (live DB/WAL/SHM, HLS tmpfs, caches) |
 | `zz-persistent.conf` | The Pi 4's persistent journald file. Never installed on the Pi 5; superseded by the `50-persistent.conf` below |
 | `config/etc/systemd/journald.conf.d/50-persistent.conf` | Persistent journald, capped at 300 MB (30/12/2026) |
+| `config/etc/systemd/system/birdnet-soundboard.service` | Soundboard deploy unit (pull is non-fatal since 30/12/2026) |
 | `config/usr/local/sbin/wifi-watchdog.sh`, `config/etc/systemd/system/wifi-watchdog.{service,timer}` | Restarts Wi-Fi after 3 failed gateway checks on wlan0 (30/12/2026) |
 | `config/birdnet-go/config.yaml` | BirdNET-Go runtime config (locale, retention, thresholds, Workshop RTSP source). Secrets redacted; other sections may lag the live file |
 | `config/fugleramme/frame.env` | Fugleramme frame env (`DETECTOR_URL`, port 8081) |
@@ -54,7 +55,7 @@ Timeshift only — no bare-metal image. Daily (5), weekly (3), monthly (2) snaps
 
 ## Soundboard
 
-`birdnet-soundboard` (repo [opr77w/birdnet-soundboard](https://github.com/opr77w/birdnet-soundboard), checked out at `/home/pi/birdnet-soundboard`) runs on port 3000 with `--network host`. `birdnet-soundboard.service` pulls, rebuilds and restarts it via `deploy.sh`; secrets come from `/home/pi/.secrets/soundboard.env` (not in any repo). The container's DNS is pinned by `/etc/birdnet-soundboard/resolv.conf`, which must exist before deploying. See [CHANGELOG-2026-12-13-soundboard-dns.md](CHANGELOG-2026-12-13-soundboard-dns.md). The main page shows one card per species (latest detection, newest first, up to 10 species from the last 200 detections); see [CHANGELOG-2026-12-24-soundboard-dedupe.md](CHANGELOG-2026-12-24-soundboard-dedupe.md).
+`birdnet-soundboard` (repo [opr77w/birdnet-soundboard](https://github.com/opr77w/birdnet-soundboard), checked out at `/home/pi/birdnet-soundboard`) runs on port 3000 with `--network host`. `birdnet-soundboard.service` pulls, rebuilds and restarts it via `deploy.sh`; secrets come from `/home/pi/.secrets/soundboard.env` (not in any repo). The repo is private: the Pi pulls over SSH with a read-only deploy key, `/home/pi/.ssh/birdnet-soundboard-deploy` (see [CHANGELOG-2026-12-30-soundboard-deploy-key.md](CHANGELOG-2026-12-30-soundboard-deploy-key.md)). The container's DNS is pinned by `/etc/birdnet-soundboard/resolv.conf`, which must exist before deploying. See [CHANGELOG-2026-12-13-soundboard-dns.md](CHANGELOG-2026-12-13-soundboard-dns.md). The main page shows one card per species (latest detection, newest first, up to 10 species from the last 200 detections); see [CHANGELOG-2026-12-24-soundboard-dedupe.md](CHANGELOG-2026-12-24-soundboard-dedupe.md).
 
 ## Operations
 
@@ -67,9 +68,7 @@ systemctl list-timers | grep -E 'birdnet|timeshift'
 
 ## Open items
 
-- **NAS backups:** add 192.168.7.44 to the DiskStation's NFS permissions for NetBackup. Mounts are refused from the wired address (see [CHANGELOG-2026-12-30-wifi-outage.md](CHANGELOG-2026-12-30-wifi-outage.md)).
 - Set a fixed IP for 192.168.7.44 on the UCG.
-- Fix the `birdnet-soundboard.service` pull at boot (GitHub HTTPS auth fails).
 - Test restore to an SD card (see [RESTORE.md](RESTORE.md)).
 - Decide whether the Argon ONE V2 case (installed on the Pi 4 on 06/11/2026) is moving to the Pi 5. If yes, promote `archive/pi-4/argononed.conf` and `archive/pi-4/CHANGELOG-2026-11-06-argon.md` back up and re-install the Argon daemon on the Pi 5.
 - Set a web UI password before any remote exposure.

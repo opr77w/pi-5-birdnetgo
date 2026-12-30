@@ -20,6 +20,6 @@ Not checked: BirdWeather uploads and the Workshop RTSP source during the outage 
 
 ## Follow-ups
 
-- **NAS backups are broken until fixed.** With the wired route preferred, this Pi reaches the DiskStation from 192.168.7.44, and DSM only allows 192.168.7.228: `mount.nfs: access denied by server` on `/mnt/netbackup` (tested 16:33). `birdnet-clips-to-nas` (03:30) and `timeshift-to-nas` (05:00) will fail. Fix: add 192.168.7.44 to DSM > Shared Folder > NetBackup > NFS Permissions.
+- **NAS backups were broken by the wired link.** With the wired route preferred, this Pi reaches the DiskStation from 192.168.7.44, and DSM only allows 192.168.7.228: `mount.nfs: access denied by server` on `/mnt/netbackup` (tested 16:33). `birdnet-clips-to-nas` (03:30) and `timeshift-to-nas` (05:00) will fail. Fix: add 192.168.7.44 to DSM > Shared Folder > NetBackup > NFS Permissions. **Done 30/12/2026:** permission added; mount, root write and delete re-tested from 192.168.7.44. The newest snapshot on the NAS was then 28/12/2026 15:00, because the 05:04 mirror on 30/12 ran during the outage.
 - Set a fixed IP for 192.168.7.44 on the UCG. The frame and the NFS permission both depend on it.
-- `birdnet-soundboard.service` failed at boot: `git pull` over HTTPS cannot authenticate (`could not read Username for 'https://github.com'`). The container is up, so the Soundboard works, but it is not pulling updates.
+- `birdnet-soundboard.service` failed at boot: `git pull` over HTTPS cannot authenticate (`could not read Username for 'https://github.com'`). The container is up, so the Soundboard works, but it is not pulling updates. Fixed the same day: see [CHANGELOG-2026-12-30-soundboard-deploy-key.md](CHANGELOG-2026-12-30-soundboard-deploy-key.md).

@@ -1,0 +1,19 @@
+[Unit]
+Description=BirdNET Soundboard – pull latest and restart container
+After=network-online.target docker.service
+Wants=network-online.target
+Requires=docker.service
+
+[Service]
+Type=oneshot
+User=pi
+WorkingDirectory=/home/pi/birdnet-soundboard
+EnvironmentFile=/home/pi/.secrets/soundboard.env
+ExecStartPre=-/usr/bin/git -C /home/pi/birdnet-soundboard pull
+ExecStart=/bin/bash /home/pi/birdnet-soundboard/deploy.sh
+StandardOutput=journal
+StandardError=journal
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
